@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: zainalabidin
+  labels:
+    app: zainalabidin
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: zainalabidin
+  template:
+    metadata:
+      labels:
+        app: zainalabidin
+    spec:
+      imagePullSecrets:
+        - name: ghcr-secret
+      containers:
+        - name: zainalabidin
+          image: ghcr.io/zainal-abidin-assegaf/zainalabidin:latest
+          ports:
+            - containerPort: 3000
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
